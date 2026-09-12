@@ -119,24 +119,24 @@
       <section class="motion-section" id="motion" aria-labelledby="motion-title">
         <div class="section-heading">
           <p class="eyebrow">Motion, with guardrails</p>
-          <h2 id="motion-title">Animate the wrapper. Morph the path only when it can interpolate.</h2>
+          <h2 id="motion-title">Animate the shape. Keep its frame still.</h2>
           <p>
-            The safest motion is a transform on the unclipped wrapper. Direct contour morphing also works,
-            but only when both shapes use the same command sequence and control-point count.
+            Move or morph the clipped surface itself while the surrounding layout stays put. Contour morphing
+            works when both shapes use the same command sequence and control-point count.
           </p>
         </div>
 
         <div class="motion-grid">
           <article class="motion-card">
-            <div class="motion-preview motion-preview--float svhape-shadow svhape-motion--float">
-              <div class="svhape svhape--golden-tide fill-accent">
-                <span>wrapper transform</span>
+            <div class="motion-preview motion-preview--float svhape-shadow">
+              <div class="svhape svhape--golden-tide fill-accent svhape-motion--float">
+                <span>shape transform</span>
                 <strong>float</strong>
               </div>
             </div>
             <div class="motion-card-body">
               <p class="motion-label">01 / FLOAT</p>
-              <p>Animate the wrapper, not the clipped surface. Shadows and focus rings stay intact.</p>
+              <p>Move the clipped shape while its preview frame and place in the layout stay fixed.</p>
               <pre class="motion-code"><code data-motion-code="float"></code></pre>
               <button type="button" data-copy-motion="float">Copy CSS</button>
             </div>
@@ -158,15 +158,19 @@
           </article>
 
           <article class="motion-card">
-            <div class="motion-preview motion-preview--hover svhape-shadow svhape-motion--hover" tabindex="0">
-              <div class="svhape svhape--river-pebble fill-gray">
+            <div
+              class="motion-preview motion-preview--hover-morph svhape-shadow"
+              tabindex="0"
+              aria-label="Hover or focus to morph between two contours"
+            >
+              <div class="svhape svhape--golden-tide fill-gray svhape-motion--hover-morph">
                 <span>hover or focus</span>
-                <strong>lift</strong>
+                <strong>shape → shape</strong>
               </div>
             </div>
             <div class="motion-card-body">
-              <p class="motion-label">03 / INTERACT</p>
-              <p>Give cards a small lift on hover and keyboard focus. Reduced-motion users get a static surface.</p>
+              <p class="motion-label">03 / HOVER MORPH</p>
+              <p>Hover or focus the preview to morph the inner contour. The outside frame does not move.</p>
               <pre class="motion-code"><code data-motion-code="hover"></code></pre>
               <button type="button" data-copy-motion="hover">Copy CSS</button>
             </div>
@@ -175,7 +179,7 @@
 
         <p class="motion-note">
           <strong>Compatibility rule:</strong> arbitrary Svhape IDs are not guaranteed to morph into one another.
-          Use wrapper transforms for catalog-to-catalog transitions, or generate two same-anchor shapes yourself.
+          Generate two same-anchor shapes with matching commands for reliable interpolation.
         </p>
       </section>
 
